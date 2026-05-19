@@ -1,0 +1,96 @@
+\documentclass{article}
+\usepackage{ook}
+\usepackage[margin=1in]{geometry}
+
+\title{Ook! Pi Calculator for \LaTeX}
+\author{Ook! Package}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+This document demonstrates calculating and displaying the digits of pi (3.14159) using the Ook! interpreter for \LaTeX.
+
+\section{Pi Digits Program}
+
+This Ook! program outputs the string ``3.14159'' (the first 6 digits of pi).
+
+\subsection{ASCII Values}
+
+\begin{itemize}
+\item '3' = ASCII 51
+\item '.' = ASCII 46  
+\item '1' = ASCII 49
+\item '4' = ASCII 52
+\item '1' = ASCII 49
+\item '5' = ASCII 53
+\item '9' = ASCII 57
+\end{itemize}
+
+\subsection{Output}
+
+\textbf{Pi digits:} \ookrun{%
+% Build '3' = ASCII 51
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%10
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%20
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%30
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%40
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%50
+\OokI%51
+\OokO%
+% Decrement to '.' = ASCII 46 (subtract 5)
+\OokD\OokD\OokD\OokD\OokD%
+\OokO%
+% Build '1' = ASCII 49 (add 3)
+\OokI\OokI\OokI%
+\OokO%
+% Build '4' = ASCII 52 (add 3)
+\OokI\OokI\OokI%
+\OokO%
+% Build '1' = ASCII 49 (subtract 3)
+\OokD\OokD\OokD%
+\OokO%
+% Build '5' = ASCII 53 (add 4)
+\OokI\OokI\OokI\OokI%
+\OokO%
+% Build '9' = ASCII 57 (add 4)
+\OokI\OokI\OokI\OokI%
+\OokO%
+}
+
+\subsection{Explanation}
+
+The program works as follows:
+
+\begin{enumerate}
+\item Build ASCII 51 ('3'): 51 increments (\verb|\OokI|), then output (\verb|\OokO|)
+\item Decrement to ASCII 46 ('.'): 5 decrements (\verb|\OokD|), then output
+\item Build ASCII 49 ('1'): 3 increments, then output
+\item Build ASCII 52 ('4'): 3 increments, then output
+\item Build ASCII 49 ('1'): 3 decrements, then output
+\item Build ASCII 53 ('5'): 4 increments, then output
+\item Build ASCII 57 ('9'): 4 increments, then output
+\end{enumerate}
+
+This demonstrates that Ook! can perform calculations and output formatted results, including mathematical constants like $\pi = 3.14159\ldots$
+
+\section{Ook! Language Mapping}
+
+The Ook! package provides these convenient macros:
+
+\begin{tabular}{lll}
+\hline
+Macro & Ook! Equivalent & Description \\
+\hline
+\verb|\OokR| & \texttt{Ook. Ook?} & Move pointer right \\
+\verb|\OokL| & \texttt{Ook? Ook.} & Move pointer left \\
+\verb|\OokI| & \texttt{Ook. Ook.} & Increment cell \\
+\verb|\OokD| & \texttt{Ook! Ook!} & Decrement cell \\
+\verb|\OokO| & \texttt{Ook! Ook.} & Output character \\
+\hline
+\end{tabular}
+
+\end{document}

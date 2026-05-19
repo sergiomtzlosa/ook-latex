@@ -1,0 +1,149 @@
+\documentclass{article}
+\usepackage{ook}
+\usepackage[margin=1in]{geometry}
+
+\title{Ook! Interpreter for \LaTeX{} --- Examples}
+\author{Ook! Package}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+This document demonstrates the Ook! interpreter package for \LaTeX{}. Ook! is an esoteric programming language that is functionally identical to Brainfuck, but uses orangutan-inspired syntax.
+
+\section{Ook! Command Reference}
+
+\begin{tabular}{lll}
+\hline
+Ook! Command & Macro & Description \\
+\hline
+\texttt{Ook. Ook?} & \verb|\OokR| & Move pointer right \\
+\texttt{Ook? Ook.} & \verb|\OokL| & Move pointer left \\
+\texttt{Ook. Ook.} & \verb|\OokI| & Increment cell \\
+\texttt{Ook! Ook!} & \verb|\OokD| & Decrement cell \\
+\texttt{Ook! Ook.} & \verb|\OokO| & Output character \\
+\hline
+\end{tabular}
+
+\section{Example 1: Output ``Hi''}
+
+Build ASCII 72 ('H') and 105 ('i'):
+
+\textbf{Code:} 72 increments + output, then 33 more increments + output
+
+\textbf{Output:} \ookrun{%
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%10
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%20
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%30
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%40
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%50
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%60
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%70
+\OokI\OokI%72
+\OokO%
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%10
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%20
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%30
+\OokI\OokI\OokI%33
+\OokO%
+}
+
+\section{Example 2: Output ``ABC''}
+
+Build ASCII 65, 66, 67:
+
+\textbf{Output:} \ookrun{%
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%10
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%20
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%30
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%40
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%50
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%60
+\OokI\OokI\OokI\OokI\OokI%65
+\OokO%
+\OokI\OokO%
+\OokI\OokO%
+}
+
+\section{Example 3: Output ``5''}
+
+Build ASCII 53:
+
+\textbf{Output:} \ookrun{%
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%10
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%20
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%30
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%40
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%50
+\OokI\OokI\OokI%53
+\OokO%
+}
+
+\section{Example 4: Arithmetic - 2 + 3 = 5}
+
+This example demonstrates addition by storing 2 in cell 0, storing 3 in cell 1, then adding them together.
+
+\textbf{Algorithm:}
+\begin{enumerate}
+\item Put 2 in cell 0
+\item Move to cell 1 and put 3 there
+\item Move back to cell 0
+\item Add cell 1 to cell 0 by: incrementing cell 0 and decrementing cell 1, three times
+\item Add ASCII offset (48 for '0') to convert to digit character
+\item Output the result
+\end{enumerate}
+
+\textbf{Output (should be ``5''):} \ookrun{%
+% Put 2 in cell 0
+\OokI\OokI%
+% Move to cell 1
+\OokR%
+% Put 3 in cell 1
+\OokI\OokI\OokI%
+% Move back to cell 0
+\OokL%
+% Add cell 1 to cell 0 (transfer 3 from cell 1 to cell 0)
+% We need to: move right, decrement, move left, increment (repeat 3 times)
+\OokR\OokD\OokL\OokI% Transfer 1: cell0=3, cell1=2
+\OokR\OokD\OokL\OokI% Transfer 2: cell0=4, cell1=1
+\OokR\OokD\OokL\OokI% Transfer 3: cell0=5, cell1=0
+% Now cell 0 contains 5
+% Add 48 to convert to ASCII '5' (53)
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%10
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%20
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%30
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%40
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%48
+\OokO%
+}
+
+\section{Example 5: Hello World (simplified)}
+
+Output ``Hello'':
+
+\textbf{Output:} \ookrun{%
+% H = 72
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%10
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%20
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%30
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%40
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%50
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%60
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%70
+\OokI\OokI\OokO%
+% e = 101 (add 29)
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%10
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%20
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokO%
+% l = 108 (add 7)
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokO%
+% l = 108 (same)
+\OokO%
+% o = 111 (add 3)
+\OokI\OokI\OokI\OokO%
+}
+
+\end{document}

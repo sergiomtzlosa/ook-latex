@@ -1,0 +1,88 @@
+%% ook.sty
+%% Ook! interpreter for LaTeX
+%% Compatible with TeXLive 2019
+%% Version 1.0
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ook}[2024/01/01 v1.0 Ook! interpreter for LaTeX]
+
+% Memory cells (256 cells)
+\newcount\ookptr
+\newcount\ooktemp
+\newcount\ookinitloop
+
+% Define memory cells
+\ookinitloop=0
+\loop
+  \expandafter\newcount\csname ookcell\the\ookinitloop\endcsname
+  \csname ookcell\the\ookinitloop\endcsname=0
+  \advance\ookinitloop by 1
+\ifnum\ookinitloop<256 \repeat
+
+% Output buffer
+\def\ookoutput{}
+
+% Get current cell
+\def\ookgetcell{\csname ookcell\the\ookptr\endcsname}
+
+% Reset
+\def\ookreset{%
+  \ookptr=0
+  \ookinitloop=0
+  \loop
+    \csname ookcell\the\ookinitloop\endcsname=0
+    \advance\ookinitloop by 1
+  \ifnum\ookinitloop<256 \repeat
+  \def\ookoutput{}%
+}
+
+% Ook! operations
+\def\ookmoveright{%
+  \advance\ookptr by 1
+  \ifnum\ookptr>255 \ookptr=0\fi
+}
+
+\def\ookmoveleft{%
+  \advance\ookptr by -1
+  \ifnum\ookptr<0 \ookptr=255\fi
+}
+
+\def\ookincrement{%
+  \ooktemp=\ookgetcell
+  \advance\ooktemp by 1
+  \ifnum\ooktemp>255 \ooktemp=0\fi
+  \ookgetcell=\ooktemp
+}
+
+\def\ookdecrement{%
+  \ooktemp=\ookgetcell
+  \advance\ooktemp by -1
+  \ifnum\ooktemp<0 \ooktemp=255\fi
+  \ookgetcell=\ooktemp
+}
+
+\def\ookoutputchar{%
+  \ooktemp=\ookgetcell
+  \edef\ookoutput{\ookoutput\char\the\ooktemp\relax}%
+}
+
+% Direct Ook! command macros (for manual use)
+\def\OokR{\ookmoveright}  % Ook. Ook? - move right
+\def\OokL{\ookmoveleft}   % Ook? Ook. - move left
+\def\OokI{\ookincrement}  % Ook. Ook. - increment
+\def\OokD{\ookdecrement}  % Ook! Ook! - decrement
+\def\OokO{\ookoutputchar} % Ook! Ook. - output
+
+% Convenience command for running Ook! programs
+% Usage: \ookrun{\OokI\OokI\OokI...\OokO}
+\def\ookrun#1{%
+  \ookreset
+  #1%
+  \ookoutput
+}
+
+\def\ookverbatim#1{%
+  \texttt{\ookrun{#1}}%
+}
+
+\endinput

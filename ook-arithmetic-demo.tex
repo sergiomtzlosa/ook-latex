@@ -1,0 +1,145 @@
+\documentclass{article}
+\usepackage{ook}
+\usepackage[margin=1in]{geometry}
+
+\title{Ook! Arithmetic Demonstration}
+\author{Ook! Package}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+This document demonstrates arithmetic operations using the Ook! interpreter for \LaTeX. Since Ook! operates on memory cells, we can perform calculations by manipulating cell values.
+
+\section{Example: 2 + 3 = 5}
+
+\subsection{Algorithm}
+
+To add two numbers in Ook!:
+
+\begin{enumerate}
+\item Store the first number (2) in cell 0
+\item Move to cell 1 and store the second number (3)
+\item Transfer the value from cell 1 to cell 0 by repeatedly:
+  \begin{itemize}
+  \item Moving to cell 1
+  \item Decrementing cell 1
+  \item Moving to cell 0
+  \item Incrementing cell 0
+  \end{itemize}
+\item Convert the result to ASCII by adding 48 (ASCII '0')
+\item Output the result
+\end{enumerate}
+
+\subsection{Ook! Code Breakdown}
+
+\begin{verbatim}
+\OokI\OokI              % Cell 0 = 2
+\OokR                   % Move to cell 1
+\OokI\OokI\OokI         % Cell 1 = 3
+\OokL                   % Move back to cell 0
+
+% Transfer loop (3 times)
+\OokR\OokD\OokL\OokI    % Transfer 1: cell0=3, cell1=2
+\OokR\OokD\OokL\OokI    % Transfer 2: cell0=4, cell1=1
+\OokR\OokD\OokL\OokI    % Transfer 3: cell0=5, cell1=0
+
+% Add 48 to convert to ASCII '5'
+\OokI (x48)             % Cell 0 = 53 (ASCII '5')
+\OokO                   % Output
+\end{verbatim}
+
+\subsection{Result}
+
+\textbf{2 + 3 = } \ookrun{%
+\OokI\OokI%
+\OokR%
+\OokI\OokI\OokI%
+\OokL%
+\OokR\OokD\OokL\OokI%
+\OokR\OokD\OokL\OokI%
+\OokR\OokD\OokL\OokI%
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%10
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%20
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%30
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%40
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%48
+\OokO%
+}
+
+\section{More Arithmetic Examples}
+
+\subsection{1 + 1 = 2}
+
+\textbf{Result: } \ookrun{%
+\OokI\OokR\OokI\OokL%
+\OokR\OokD\OokL\OokI%
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%10
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%20
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%30
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%40
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%48
+\OokO%
+}
+
+\subsection{4 + 3 = 7}
+
+\textbf{Result: } \ookrun{%
+\OokI\OokI\OokI\OokI\OokR\OokI\OokI\OokI\OokL%
+\OokR\OokD\OokL\OokI%
+\OokR\OokD\OokL\OokI%
+\OokR\OokD\OokL\OokI%
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%10
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%20
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%30
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%40
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%48
+\OokO%
+}
+
+\subsection{5 + 4 = 9}
+
+\textbf{Result: } \ookrun{%
+\OokI\OokI\OokI\OokI\OokI\OokR\OokI\OokI\OokI\OokI\OokL%
+\OokR\OokD\OokL\OokI%
+\OokR\OokD\OokL\OokI%
+\OokR\OokD\OokL\OokI%
+\OokR\OokD\OokL\OokI%
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%10
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%20
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%30
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%40
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%48
+\OokO%
+}
+
+\section{Displaying the Equation}
+
+We can output the full equation ``2+3=5'':
+
+\textbf{Result: } \ookrun{%
+% '2' = 50
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%10
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%20
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%30
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%40
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI%50
+\OokO%
+% '+' = 43 (subtract 7)
+\OokD\OokD\OokD\OokD\OokD\OokD\OokD\OokO%
+% '3' = 51 (add 8)
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokO%
+% '=' = 61 (add 10)
+\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokI\OokO%
+% '5' = 53 (subtract 8)
+\OokD\OokD\OokD\OokD\OokD\OokD\OokD\OokD\OokO%
+}
+
+\section{Conclusion}
+
+This demonstrates that Ook! can perform arithmetic operations by manipulating memory cells. The key technique is transferring values between cells using the move, increment, and decrement operations.
+
+\end{document}
