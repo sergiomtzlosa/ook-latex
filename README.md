@@ -1,6 +1,6 @@
 # Ook! Interpreter for LaTeX
 
-A LaTeX package implementing an Ook! esoteric programming language interpreter, compatible with TeXLive 2019 and later.
+A LaTeX package implementing Ook! esoteric programming language interpreter, compatible with TeXLive 2019 and later.
 
 > **Note:** This implementation does not support loops (`Ook? Ook!` / `Ook! Ook?`) or input (`Ook. Ook!`). Programs are limited to sequential increment, decrement, move, and output operations.
 
